@@ -302,6 +302,9 @@ func SelfTest() error {
 	if a.frames < 100 || a.model.Count < 15 {
 		return fmt.Errorf("frames %d, pops %d", a.frames, a.model.Count)
 	}
+	if err := writeSnapshot(a); err != nil {
+		return err
+	}
 	return nil
 }
 
