@@ -27,6 +27,13 @@
 
 ---
 
+
+## Real screenshot
+
+The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
+
+<p align="center"><img src="assets/real-window.png" alt="Real screenshot of lumio-smash from the Windows CI runner"></p>
+
 ## What it does
 
 - **Every key is a toy.** Press a letter or a number and a big badge with that letter pops up, which is a nice way to meet the alphabet. Other keys and every mouse click make stars, hearts, rings and little faces.
