@@ -57,7 +57,7 @@ Parents have been running "baby keyboard" programs for years. The classics are o
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/botyoiu852/lumio-smash.git
+git clone https://github.com/lumiocraft/lumio-smash.git
 cd lumio-smash
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-smash.exe ./cmd/lumio-smash
