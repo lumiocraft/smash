@@ -30,7 +30,7 @@
 
 ## Real screenshot
 
-The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
+A frame rendered by the real app on a Windows CI runner. It is not a screenshot of a desktop: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
 
 <p align="center"><img src="assets/real-window.png" alt="Real screenshot of lumio-smash from the Windows CI runner"></p>
 
