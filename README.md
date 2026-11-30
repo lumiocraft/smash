@@ -5,6 +5,13 @@
 <h1 align="center">Lumio Smash</h1>
 
 <p align="center">
+[![CI](https://github.com/lumiocraft/lumio-smash/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-smash/actions/workflows/ci.yml)
+  [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-smash)](https://github.com/lumiocraft/lumio-smash/releases/latest)
+  [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-smash)](LICENSE)
+  ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
+</p>
+
+<p align="center">
   Let your toddler mash the keyboard without breaking anything.<br>
   Every key pops a bright shape and plays a note. The real keys are locked away until you say so.<br>
   One small exe. No installer, no account, no network, no sound files.
@@ -35,13 +42,15 @@ Windows keeps a few shortcuts to itself, and no program can take them: **Ctrl+Al
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-smash-1.0.0-windows-x64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-smash-1.0.0-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `lumio-smash.exe`.
 3. Hand over the keyboard.
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. Some antivirus programs are wary of any program that takes over the keyboard, which this one does by design. You can [build it yourself](#build-it-yourself) and read every line first.
 
 Options: `lumio-smash.exe --quiet --minutes 20`.
+
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-smash-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Privacy
 
