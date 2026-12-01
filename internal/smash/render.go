@@ -2,10 +2,10 @@ package smash
 
 import "math"
 
-// Colors are bright and friendly on the dark stage.
+// Colors are warm and friendly on the charcoal stage. No blue or purple.
 var Colors = []Color{
-	RGB(0xFF5C8A), RGB(0xFFB400), RGB(0x39E58C), RGB(0x38BDF8),
-	RGB(0xA78BFA), RGB(0xFF7A45), RGB(0xFFE14D), RGB(0x2DD4BF),
+	RGB(0xE5486B), RGB(0xE6A532), RGB(0x8DB255), RGB(0xE8743B),
+	RGB(0xF2B0BE), RGB(0xD62839), RGB(0xFFD166), RGB(0xC7B454),
 }
 
 func star(cx, cy, r, rot float64) []Point {
@@ -25,13 +25,12 @@ func star(cx, cy, r, rot float64) []Point {
 func Draw(c *Canvas, m *Model) {
 	w, h := float64(c.W), float64(c.H)
 	t := m.Time()
-	c.Fill(0, 0, w, h, RGB(0x0E1030), func(x, y float64) bool { return true })
-	// slow drifting dots so the screen is never empty
+	c.Fill(0, 0, w, h, RGB(0x1C1B19), func(x, y float64) bool { return true })
+	// slow drifting dots so the screen is never empty (solid, dark)
 	for i := 0; i < 14; i++ {
 		fx := math.Mod(float64(i)*0.173+t*0.01*float64(1+i%3), 1)
 		fy := math.Mod(float64(i)*0.311+math.Sin(t*0.3+float64(i))*0.05+0.5, 1)
-		col := Colors[i%len(Colors)].WithA(0.10)
-		c.Circle(fx*w, fy*h, h*(0.03+0.01*float64(i%4)), col)
+		c.Circle(fx*w, fy*h, h*(0.03+0.01*float64(i%4)), RGB(0x24221F))
 	}
 	base := h * 0.16
 	for _, p := range m.Pops {
@@ -42,9 +41,6 @@ func Draw(c *Canvas, m *Model) {
 		col := Colors[p.Hue%len(Colors)]
 		x, y := p.X*w, p.Y*h
 		r := base * s
-		for i := 4; i >= 1; i-- {
-			c.Circle(x, y, r*(1+0.12*float64(i)), col.WithA(0.05))
-		}
 		rot := p.Spin * p.Age
 		switch p.Shape {
 		case ShapeLetter:
@@ -64,9 +60,9 @@ func Draw(c *Canvas, m *Model) {
 			c.Ring(x, y, r*0.5, r*0.5, r*0.12, Mix(col, RGB(0xFFFFFF), 0.4))
 		default:
 			c.Ellipse(x, y, r, r*(0.85+0.1*math.Sin(t*6+p.Spin*5)), 0, col)
-			c.Circle(x-r*0.3, y-r*0.2, r*0.12, RGB(0x20203A))
-			c.Circle(x+r*0.3, y-r*0.2, r*0.12, RGB(0x20203A))
-			c.Ellipse(x, y+r*0.25, r*0.2, r*0.1, 0, RGB(0x20203A))
+			c.Circle(x-r*0.3, y-r*0.2, r*0.12, RGB(0x2A211C))
+			c.Circle(x+r*0.3, y-r*0.2, r*0.12, RGB(0x2A211C))
+			c.Ellipse(x, y+r*0.25, r*0.2, r*0.1, 0, RGB(0x2A211C))
 		}
 	}
 }

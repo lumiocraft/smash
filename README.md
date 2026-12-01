@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio Smash: bright letters, stars and faces pop up as keys are mashed" width="480">
+  <img src="assets/demo.gif" alt="Lumio Smash: warm letters, stars and faces pop up as keys are mashed" width="480">
 </p>
 
 <h1 align="center">Lumio Smash</h1>
@@ -28,11 +28,13 @@
 ---
 
 
-## Real screenshot
+## About the image
 
-A frame rendered by the real app on a Windows CI runner. It is not a screenshot of a desktop: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
+`assets/demo.gif` is drawn by the app's own renderer (`go run ./cmd/lumio-smash --gif`) with pretend key presses ("LUMIO SMASH 123 ABC"). It is not a screenshot of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.0.1.
 
-<p align="center"><img src="assets/real-window.png" alt="Real screenshot of lumio-smash from the Windows CI runner"></p>
+## Design
+
+Warm charcoal stage, solid shapes in warm pinks, oranges, yellows and greens. No gradients, glow, blur or fading halos. No blue or purple. Warm and friendly suits a toddler toy.
 
 ## What it does
 
@@ -49,7 +51,7 @@ Windows keeps a few shortcuts to itself, and no program can take them: **Ctrl+Al
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-smash-1.0.0-windows-amd64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-smash-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `lumio-smash.exe`.
 3. Hand over the keyboard.
 
@@ -57,7 +59,7 @@ Windows keeps a few shortcuts to itself, and no program can take them: **Ctrl+Al
 
 Options: `lumio-smash.exe --quiet --minutes 20`.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-smash-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-smash-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Privacy
 

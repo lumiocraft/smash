@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1 - 2026-12-01
+
+Restyle. Keys, sounds, locking and the exit combo are unchanged.
+
+- New warm color set (pink, amber, green, orange, light pink, red, yellow, olive). The blue, purple and teal shapes are gone.
+- Stage is warm charcoal instead of navy. The faint drifting dots are now solid dark grey, not translucent color.
+- Removed the soft halo around each shape. Faces use warm brown features.
+- README image redrawn with an exact-color GIF palette. The old real-window screenshot is removed because it showed the old look.
+
 ## 1.0.0 - 2026-11-30
 
 First release.
