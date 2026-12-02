@@ -28,6 +28,16 @@
 ---
 
 
+## Step by step
+
+1. Double-click `smash.exe` (or run `smash.exe --quiet --minutes 20`). The screen goes dark and the toy takes the keyboard.
+2. Hand over the keyboard. Each key pops a letter, a number or a shape; clicks make stars, hearts and faces.
+3. To stop, hold **Esc and F12** for two seconds.
+
+![Three frames: first keys, more keys, stars hearts and faces](assets/frames.png)
+
+The frames are cut from the app's own renderer (pretend presses "SMASH 123 ABC"), not from a Windows window. `smash --selftest` checks the model, renderer and window on your machine and prints `selftest ok: model, renderer and window`.
+
 ## About the image
 
 `assets/demo.gif` is drawn by the app's own renderer (`go run ./cmd/smash --gif`) with pretend key presses ("SMASH 123 ABC"). It is not a screenshot of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.0.1.
