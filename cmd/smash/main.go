@@ -12,7 +12,10 @@ import (
 	"github.com/lumiocraft/smash/internal/smash"
 )
 
-var version = "dev"
+// version is stamped by build.ps1 / the release workflow; the default
+// matches the latest changelog entry so plain `go build` (as the README
+// shows) still reports a real version.
+var version = "1.1.0"
 
 type options struct {
 	Minutes int
@@ -65,6 +68,11 @@ func main() {
 		fmt.Println("selftest ok: model, renderer and window")
 		return
 	}
+	if *minutes < 0 {
+		fmt.Fprintln(os.Stderr, "smash: -minutes must be 0 (never stop) or more")
+		os.Exit(2)
+	}
+
 	if err := runOverlay(version, options{Minutes: *minutes, Quiet: *quiet}); err != nil {
 		fmt.Fprintln(os.Stderr, "smash:", err)
 		os.Exit(1)
