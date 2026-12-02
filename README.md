@@ -34,13 +34,23 @@
 2. Hand over the keyboard. Each key pops a letter, a number or a shape; clicks make stars, hearts and faces.
 3. To stop, hold **Esc and F12** for two seconds.
 
-![Three frames: first keys, more keys, stars hearts and faces](assets/frames.png)
+**1. The program** (real run on Windows)
 
-The frames are cut from the app's own renderer (pretend presses "SMASH 123 ABC"), not from a Windows window. `smash --selftest` checks the model, renderer and window on your machine and prints `selftest ok: model, renderer and window`.
+![smash.exe -version on Windows](assets/win-1-version.png)
+
+**2. The real window** after the self-test mashes some keys (pixels handed to Windows, from a windows-latest CI run)
+
+![the Smash window on Windows with letters, stars and hearts](assets/win-2-window.png)
+
+**3. The self-test result**
+
+![smash.exe -selftest exits 0](assets/win-3-selftest.png)
+
+These three come from the `screens` workflow (GitHub Actions, windows-latest). The window picture is the stage buffer the app gives to Windows, placed on a plain dark backdrop; it is not a desktop screen capture. `assets/demo.gif` at the top is drawn by the app's own renderer.
 
 ## About the image
 
-`assets/demo.gif` is drawn by the app's own renderer (`go run ./cmd/smash --gif`) with pretend key presses ("SMASH 123 ABC"). It is not a screenshot of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.0.1.
+`assets/demo.gif` is drawn by the app's own renderer (`go run ./cmd/smash --gif`) with pretend key presses ("SMASH 123 ABC"). It is not a screenshot of the Windows window. The real-window pictures above come from a Windows CI run of the current build.
 
 ## Design
 
