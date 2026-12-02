@@ -12,10 +12,10 @@ import (
 
 // writeSnapshot saves what the real layered window shows right now, taken from
 // the pixel buffer that is handed to Windows. It runs only when the
-// LUMIO_SNAPSHOT environment variable names a file (CI uses it to record the
+// SMASH_SNAPSHOT environment variable names a file (CI uses it to record the
 // README picture). The transparent window is placed on a plain dark backdrop.
 func writeSnapshot(a *app) error {
-	path := os.Getenv("LUMIO_SNAPSHOT")
+	path := os.Getenv("SMASH_SNAPSHOT")
 	if path == "" {
 		return nil
 	}

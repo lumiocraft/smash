@@ -55,7 +55,7 @@ func quantize(img *image.NRGBA, pal color.Palette) *image.Paletted {
 func WriteDemoGIF(path string) error {
 	const w, h, fps = 320, 180, 12
 	m := NewModel(11)
-	keys := "LUMIO SMASH 123 ABC"
+	keys := "SMASH 123 ABC"
 	var raw []*image.NRGBA
 	ki := 0
 	for f := 0; f < 6*fps; f++ {

@@ -23,13 +23,13 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           foreach ($arch in 'amd64','arm64') {
             $env:GOOS = 'windows'; $env:GOARCH = $arch
-            go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/lumio-smash.exe" ./cmd/lumio-smash
+            go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/smash.exe" ./cmd/smash
             if ($LASTEXITCODE -ne 0) { throw "build failed" }
-            $dir = "dist/lumio-smash-$v-windows-$arch"
+            $dir = "dist/smash-$v-windows-$arch"
             New-Item -ItemType Directory -Force $dir | Out-Null
-            Move-Item dist/lumio-smash.exe "$dir/lumio-smash.exe"
+            Move-Item dist/smash.exe "$dir/smash.exe"
             Copy-Item README.md, LICENSE $dir
-            Compress-Archive -Path "$dir/*" -DestinationPath "dist/lumio-smash-$v-windows-$arch.zip"
+            Compress-Archive -Path "$dir/*" -DestinationPath "dist/smash-$v-windows-$arch.zip"
           }
           Get-ChildItem dist/*.zip | ForEach-Object {
             $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
@@ -40,4 +40,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ github.ref_name }}" dist/*.zip dist/SHA256SUMS.txt --title "Lumio Smash ${{ github.ref_name }}" --generate-notes
+          gh release create "${{ github.ref_name }}" dist/*.zip dist/SHA256SUMS.txt --title "Smash ${{ github.ref_name }}" --generate-notes

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio Smash: warm letters, stars and faces pop up as keys are mashed" width="480">
+  <img src="assets/demo.gif" alt="Smash: warm letters, stars and faces pop up as keys are mashed" width="480">
 </p>
 
-<h1 align="center">Lumio Smash</h1>
+<h1 align="center">Smash</h1>
 
 <p align="center">
   <a href="https://github.com/lumiocraft/smash/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/smash/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -30,7 +30,7 @@
 
 ## About the image
 
-`assets/demo.gif` is drawn by the app's own renderer (`go run ./cmd/lumio-smash --gif`) with pretend key presses ("LUMIO SMASH 123 ABC"). It is not a screenshot of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.0.1.
+`assets/demo.gif` is drawn by the app's own renderer (`go run ./cmd/smash --gif`) with pretend key presses ("SMASH 123 ABC"). It is not a screenshot of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.0.1.
 
 ## Design
 
@@ -51,15 +51,15 @@ Windows keeps a few shortcuts to itself, and no program can take them: **Ctrl+Al
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-smash-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
-2. Unzip it anywhere and double-click `lumio-smash.exe`.
+1. Open the [latest release](../../releases/latest) and download `smash-1.1.0-windows-amd64.zip` (`arm64` for Windows on ARM).
+2. Unzip it anywhere and double-click `smash.exe`.
 3. Hand over the keyboard.
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. Some antivirus programs are wary of any program that takes over the keyboard, which this one does by design. You can [build it yourself](#build-it-yourself) and read every line first.
 
-Options: `lumio-smash.exe --quiet --minutes 20`.
+Options: `smash.exe --quiet --minutes 20`.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-smash-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash smash-1.1.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Privacy
 
@@ -68,7 +68,7 @@ Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash 
 
 ## Why another baby keyboard toy?
 
-Parents have been running "baby keyboard" programs for years. The classics are old, many are no longer maintained, and some come with installers, ads or unknown downloads. Lumio Smash is one small exe with no assets: the shapes are drawn in code, the notes are generated, and it cleans up after itself, with a time limit so it can never lock you out for good.
+Parents have been running "baby keyboard" programs for years. The classics are old, many are no longer maintained, and some come with installers, ads or unknown downloads. Smash is one small exe with no assets: the shapes are drawn in code, the notes are generated, and it cleans up after itself, with a time limit so it can never lock you out for good.
 
 ## Build it yourself
 
@@ -78,10 +78,10 @@ You need [Go](https://go.dev/dl/) 1.22 or newer.
 git clone https://github.com/lumiocraft/smash.git
 cd smash
 go test ./...
-GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-smash.exe ./cmd/lumio-smash
+GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o smash.exe ./cmd/smash
 ```
 
-On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/lumio-smash --gif` regenerates the README clip on any OS.
+On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/smash --gif` regenerates the README clip on any OS.
 
 ## How it works
 
@@ -100,9 +100,3 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/lum
 
 MIT, see [LICENSE](LICENSE). All shapes are original, drawn in code by this project.
 
-<p align="center">
-  Made by <b>Lumio</b>: small, useful and fun things for your desktop.<br>
-  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
-  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
-  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
-</p>

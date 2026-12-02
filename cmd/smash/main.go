@@ -1,4 +1,4 @@
-// Command lumio-smash turns the screen into a toddler toy. Every key and
+// Command smash turns the screen into a toddler toy. Every key and
 // click pops a bright shape and plays a note, and the grown-up keys stay
 // locked away until a parent holds the exit keys.
 package main
@@ -29,7 +29,7 @@ func main() {
 	)
 	flag.Parse()
 	if *showVersion {
-		fmt.Println("lumio-smash", version)
+		fmt.Println("smash", version)
 		return
 	}
 	if *makeGIF {
@@ -66,7 +66,7 @@ func main() {
 		return
 	}
 	if err := runOverlay(version, options{Minutes: *minutes, Quiet: *quiet}); err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-smash:", err)
+		fmt.Fprintln(os.Stderr, "smash:", err)
 		os.Exit(1)
 	}
 }

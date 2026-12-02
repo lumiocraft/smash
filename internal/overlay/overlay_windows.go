@@ -131,7 +131,6 @@ const (
 	trayMsg    = wmApp + 1
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runValue   = "LumioGroove"
 	repoURL    = "https://github.com/lumiocraft/smash"
 )
 
@@ -244,7 +243,7 @@ func Run(version string, opts Options) error {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
 	pSetProcessDPIAware.Call()
-	name := u16(`Local\LumioSmashSingleton`)
+	name := u16(`Local\SmashSingleton`)
 	h, _, err := pCreateMutex.Call(0, 0, uintptr(unsafe.Pointer(name)))
 	if h == 0 {
 		return fmt.Errorf("mutex: %w", err)
@@ -267,7 +266,7 @@ func Run(version string, opts Options) error {
 	if a.hook == 0 {
 		// Without the hook the toy still works for clicks; keys reach other
 		// programs, so say so rather than pretend to be locked.
-		fmt.Fprintln(os.Stderr, "lumio-smash: could not take over the keyboard; keys will not be locked")
+		fmt.Fprintln(os.Stderr, "smash: could not take over the keyboard; keys will not be locked")
 	}
 	pSetTimer.Call(a.hwnd, timerID, 33, 0)
 	var m msg
@@ -320,7 +319,7 @@ func (a *app) init() error {
 	}
 	inst, _, _ := pGetModuleHandle.Call(0)
 	cur, _, _ := pLoadCursor.Call(0, 32649)
-	cls := u16("LumioSmashWindow")
+	cls := u16("SmashWindow")
 	wc := wndClassEx{
 		Size:      uint32(unsafe.Sizeof(wndClassEx{})),
 		WndProc:   syscall.NewCallback(wndProc),
@@ -333,7 +332,7 @@ func (a *app) init() error {
 	}
 	hwnd, _, e := pCreateWindowEx.Call(
 		wsExTopmost|wsExToolWindow,
-		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Lumio Smash"))), wsPopup,
+		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Smash"))), wsPopup,
 		0, 0, uintptr(a.sw), uintptr(a.sh), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return fmt.Errorf("CreateWindowEx: %w", e)
