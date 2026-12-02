@@ -120,3 +120,7 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/sma
 
 MIT, see [LICENSE](LICENSE). All shapes are original, drawn in code by this project.
 
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
