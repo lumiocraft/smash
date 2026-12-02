@@ -14,7 +14,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/lumiocraft/lumio-smash/internal/smash"
+	"github.com/lumiocraft/smash/internal/smash"
 )
 
 var (
@@ -132,7 +132,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioGroove"
-	repoURL    = "https://github.com/lumiocraft/lumio-groove"
+	repoURL    = "https://github.com/lumiocraft/smash"
 )
 
 var hwndTopmost = ^uintptr(0)

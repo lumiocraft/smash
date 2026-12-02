@@ -2,7 +2,7 @@
 
 package main
 
-import "github.com/lumiocraft/lumio-smash/internal/overlay"
+import "github.com/lumiocraft/smash/internal/overlay"
 
 func runOverlay(version string, opts options) error {
 	return overlay.Run(version, overlay.Options(opts))

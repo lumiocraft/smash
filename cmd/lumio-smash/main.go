@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/lumiocraft/lumio-smash/internal/smash"
+	"github.com/lumiocraft/smash/internal/smash"
 )
 
 var version = "dev"

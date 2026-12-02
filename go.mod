@@ -1,4 +1,4 @@
-module github.com/lumiocraft/lumio-smash
+module github.com/lumiocraft/smash
 
 go 1.22
 

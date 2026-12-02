@@ -5,9 +5,9 @@
 <h1 align="center">Lumio Smash</h1>
 
 <p align="center">
-  <a href="https://github.com/lumiocraft/lumio-smash/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-smash/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/lumiocraft/lumio-smash/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-smash?color=555555" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-smash?color=555555" alt="License: MIT"></a>
+  <a href="https://github.com/lumiocraft/smash/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/smash/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/lumiocraft/smash/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/smash?color=555555" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/smash?color=555555" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555" alt="Platform">
 </p>
 
@@ -75,8 +75,8 @@ Parents have been running "baby keyboard" programs for years. The classics are o
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-smash.git
-cd lumio-smash
+git clone https://github.com/lumiocraft/smash.git
+cd smash
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-smash.exe ./cmd/lumio-smash
 ```
