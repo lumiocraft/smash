@@ -71,7 +71,7 @@ Windows keeps a few shortcuts to itself, and no program can take them: **Ctrl+Al
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `smash-1.1.0-windows-amd64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download the `windows-amd64` zip (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `smash.exe`.
 3. Hand over the keyboard.
 
@@ -79,7 +79,7 @@ Windows keeps a few shortcuts to itself, and no program can take them: **Ctrl+Al
 
 Options: `smash.exe --quiet --minutes 20`.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash smash-1.1.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash` on the downloaded zip in PowerShell and compare it with the matching line.
 
 ## Privacy
 
