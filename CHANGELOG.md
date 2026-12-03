@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0
+## 1.1.0 - 2026-12-03
 
 Renamed from "Lumio Smash" to "Smash" everywhere: window title, executable `smash.exe`, ZIP names `smash-<version>-windows-<arch>.zip`, `cmd/smash`, the CI snapshot variable `SMASH_SNAPSHOT`. Removed the shop links footer from the README and an unused leftover constant. Keys, sounds, locking and the exit combo are unchanged.
 
