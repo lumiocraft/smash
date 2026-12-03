@@ -40,7 +40,7 @@
 
 **2. The real window** after the self-test mashes some keys (pixels handed to Windows, from a windows-latest CI run)
 
-![the Smash window on Windows with letters, stars and hearts](assets/win-2-window.png)
+![the Smash renderer frame with letters, stars and hearts](assets/win-2-window.png)
 
 **3. The self-test result**
 
@@ -114,7 +114,7 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/sma
 - Windows 10 and 11 only, and only the main screen.
 - Ctrl+Alt+Del and Win+L cannot be blocked by any program. Holding Shift five times may show the Windows Sticky Keys prompt.
 - The notes are plain beeps from the system, so how they sound depends on your PC.
-- Nobody has watched it on a real desktop yet: it is tested by unit tests and by a real Windows runner in CI (`--selftest` opens the window and runs 120 frames, without the keyboard lock), not by a person on a physical PC. The keyboard lock and the sound have only been compiled, never run. Please try it yourself with the exit combo in mind, and open an issue with your Windows version if something is off.
+- Tested by unit tests and by a real Windows runner in CI (`--selftest` opens the window and runs 120 frames, without the keyboard lock). It has not yet been tried by hand on a physical PC, and the keyboard lock and the sound have only been compiled, never run. If something is off, please open an issue with your Windows version.
 
 ## License
 
